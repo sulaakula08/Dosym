@@ -1,0 +1,132 @@
+<resources>
+    <string name="app_name">Досым</string>
+    <string name="tagline">Ваш AI-помощник</string>
+
+    <!-- Nav: full names are screen titles; *_short must fit one line in the bottom bar -->
+    <string name="nav_home">Главная</string>
+    <string name="nav_chat">Чат</string>
+    <string name="nav_reminders">Напоминания</string>
+    <string name="nav_documents">Документы</string>
+    <string name="nav_letters">Письма</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="nav_reminders_short">Дела</string>
+    <string name="nav_documents_short">Файлы</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Привет! Чем помочь?</string>
+    <string name="home_voice">Сказать голосом</string>
+    <string name="home_actions">Возможности</string>
+    <string name="feature_reminder">Напоминание</string>
+    <string name="feature_reminder_desc">Напомню голосом или текстом</string>
+    <string name="feature_document">Разбор документа</string>
+    <string name="feature_document_desc">Сфоткай — объясню простыми словами</string>
+    <string name="feature_letter">Официальное письмо</string>
+    <string name="feature_letter_desc">Заявление, жалоба, претензия</string>
+    <string name="feature_chat">Спросить Досым</string>
+    <string name="feature_chat_desc">Задай любой вопрос</string>
+
+    <!-- Chat -->
+    <string name="chat_hint">Напишите сообщение…</string>
+    <string name="send">Отправить</string>
+
+    <!-- Reminders -->
+    <string name="reminder_input_hint">Например: напомни завтра в 9 оплатить аренду</string>
+    <string name="reminder_add">Создать</string>
+    <string name="reminders_empty">Пока нет напоминаний</string>
+
+    <!-- Documents -->
+    <string name="doc_take_photo">Сфотографировать</string>
+    <string name="doc_pick">Выбрать из галереи</string>
+    <string name="doc_analyzing">Анализирую документ…</string>
+    <string name="doc_type">Тип документа</string>
+    <string name="doc_summary">Суть</string>
+    <string name="doc_deadline">Срок</string>
+    <string name="doc_amount">Сумма</string>
+    <string name="doc_actions">Что делать</string>
+    <string name="doc_warnings">На что обратить внимание</string>
+
+    <!-- Letters -->
+    <string name="letter_kind_hint">Вид: жалоба, заявление, претензия…</string>
+    <string name="letter_details_hint">Опишите ситуацию своими словами</string>
+    <string name="letter_generate">Сгенерировать</string>
+    <string name="letter_copy">Копировать</string>
+    <string name="letter_share">Поделиться</string>
+
+    <!-- Settings -->
+    <string name="settings_language">Язык</string>
+    <string name="settings_lang_ru">Русский</string>
+    <string name="settings_lang_kk">Қазақша</string>
+    <string name="settings_premium">Досым Premium</string>
+    <string name="settings_wakeword">Голосовой вызов «Привет, Досым»</string>
+    <string name="settings_google">Подключить Google (Календарь, Gmail)</string>
+
+    <!-- Premium -->
+    <string name="premium_title">Досым Premium</string>
+    <string name="premium_subtitle">Больше возможностей каждый день</string>
+    <string name="premium_cta">Оформить Premium</string>
+    <string name="premium_feature_unlimited">Безлимитные напоминания и чат</string>
+    <string name="premium_feature_scans">Больше разборов документов</string>
+    <string name="premium_feature_letters">Больше официальных писем</string>
+    <string name="premium_feature_gmail">Резюме Gmail и черновики ответов</string>
+    <string name="premium_feature_wakeword">Голосовой вызов «Привет, Досым»</string>
+    <string name="premium_feature_pro">Умная модель для сложных задач</string>
+    <string name="premium_active">Premium активен ✨</string>
+    <string name="premium_restore">Восстановить покупку</string>
+    <string name="premium_unavailable">Магазин недоступен. Попробуйте позже.</string>
+
+    <!-- Voice -->
+    <string name="mic">Голосовой ввод</string>
+    <string name="wake_notification_title">Досым слушает</string>
+    <string name="wake_notification_text">Скажите «Досым», чтобы начать</string>
+
+    <!-- Common -->
+    <string name="error_network">Что-то пошло не так. Попробуйте ещё раз.</string>
+    <string name="error_no_server">Нет связи с Досымом. Проверьте интернет.</string>
+    <string name="error_quota">Дневной лимит исчерпан. Обновитесь до Premium.</string>
+    <string name="error_auth">Ошибка доступа. Обновите приложение.</string>
+    <string name="error_server">Досым временно недоступен. Попробуйте позже.</string>
+    <string name="retry">Повторить</string>
+    <string name="loading">Загрузка…</string>
+    <string name="chat_empty_title">Спросите что угодно</string>
+    <string name="chat_empty_sub">Скажите «напомни завтра в 9 оплатить аренду» — Досым создаст напоминание</string>
+    <string name="perm_notifications_needed">Разрешите уведомления — иначе Досым не сможет напомнить.</string>
+    <string name="perm_exact_alarm_needed">Разрешите точные будильники — иначе напоминание может опоздать.</string>
+    <string name="perm_allow">Разрешить</string>
+    <string name="agent_reminder_set">Напоминание создано: %1$s</string>
+    <string name="home_upcoming">Ближайшие</string>
+    <string name="home_upcoming_empty">Пока пусто. Скажите Досыму, о чём напомнить.</string>
+    <string name="home_ask">Спросить Досыма</string>
+    <string name="back">Назад</string>
+    <string name="onb_skip">Пропустить</string>
+    <string name="onb_next">Дальше</string>
+    <string name="onb_start">Начать бесплатно</string>
+    <string name="onb_1_title">Хватит держать всё в голове</string>
+    <string name="onb_1_body">Скажите обычными словами — Досым сделает. Без кнопок, меню и настроек.</string>
+    <string name="onb_2_title">Ни одного пропущенного платежа</string>
+    <string name="onb_2_body">«Напомни завтра в 9 оплатить аренду» — и всё. Досым не забывает никогда.</string>
+    <string name="onb_3_title">Непонятных документов больше нет</string>
+    <string name="onb_3_body">Счёт, договор, штраф, справка — сфоткайте. Досым объяснит по-человечески, назовёт сумму, срок и что делать дальше.</string>
+    <string name="onb_4_title">Официальное письмо за 10 секунд</string>
+    <string name="onb_4_body">Жалоба, заявление, претензия — без юриста, без нервов и без «как это правильно пишется».</string>
+    <string name="settings_theme">Тема</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="doc_title">Файлы</string>
+    <string name="doc_pitch">Любой документ — простыми словами. Сумма, срок, что делать.</string>
+    <string name="doc_share_hint">Поделитесь файлом из любого приложения — выберите «Досым»</string>
+    <string name="doc_examples">Что можно прислать</string>
+    <string name="doc_ex_1">Счёт за коммуналку или штраф</string>
+    <string name="doc_ex_2">Договор, который лень читать</string>
+    <string name="doc_ex_3">Справку или уведомление из госоргана</string>
+    <string name="wake_needs_model">Нужна офлайн-модель речи (%1$d МБ). Скачивается один раз.</string>
+    <string name="wake_ready_hint">Скажите «Привет, Досым» — откроется микрофон, даже если приложение закрыто.</string>
+    <string name="wake_download">Скачать модель (%1$d МБ)</string>
+    <string name="wake_downloading">Загрузка… %1$d%%</string>
+    <string name="wake_download_failed">Не удалось скачать. Проверьте интернет и попробуйте снова.</string>
+    <string name="wake_heard_title">Досым услышал вас</string>
+    <string name="wake_heard_text">Нажмите, чтобы сказать</string>
+    <string name="wake_needs_overlay">Досым слышит вас, но не может открыться сам. Разрешите показ поверх других приложений.</string>
+    <string name="wake_grant_overlay">Разрешить открываться</string>
+    <string name="wake_needs_notifications">Разрешите уведомления — иначе Досым не сможет вас позвать.</string>
+</resources>

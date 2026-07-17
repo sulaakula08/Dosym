@@ -1,0 +1,41 @@
+# Secrets — never commit. The Gemini key and the app shared secret live here.
+.env
+.env.local
+**/.env
+!**/.env.example
+local.properties
+**/local.properties
+
+# Android
+.gradle/
+build/
+**/build/
+*.iml
+.idea/
+captures/
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Node
+node_modules/
+**/node_modules/
+*.log
+npm-debug.log*
+
+# Backend runtime state (OAuth tokens!)
+backend/data/
+
+# Downloaded speech models — fetched at runtime, ~100 MB
+vosk-model-*/
+*.zip
+
+# Claude Code local settings: contain command history with the shared secret
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db

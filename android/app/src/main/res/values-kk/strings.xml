@@ -1,0 +1,122 @@
+<resources>
+    <string name="app_name">Досым</string>
+    <string name="tagline">Сіздің AI-көмекшіңіз</string>
+
+    <string name="nav_home">Басты бет</string>
+    <string name="nav_chat">Чат</string>
+    <string name="nav_reminders">Еске салғыштар</string>
+    <string name="nav_documents">Құжаттар</string>
+    <string name="nav_letters">Хаттар</string>
+    <string name="nav_settings">Баптаулар</string>
+    <string name="nav_reminders_short">Істер</string>
+    <string name="nav_documents_short">Файл</string>
+
+    <string name="home_greeting">Сәлем! Немен көмектесейін?</string>
+    <string name="home_voice">Дауыспен айту</string>
+    <string name="home_actions">Мүмкіндіктер</string>
+    <string name="feature_reminder">Еске салу</string>
+    <string name="feature_reminder_desc">Дауыспен не мәтінмен еске саламын</string>
+    <string name="feature_document">Құжатты талдау</string>
+    <string name="feature_document_desc">Суретке түсір — қарапайым тілмен түсіндіремін</string>
+    <string name="feature_letter">Ресми хат</string>
+    <string name="feature_letter_desc">Өтініш, шағым, талап</string>
+    <string name="feature_chat">Досымнан сұрау</string>
+    <string name="feature_chat_desc">Кез келген сұрақ қой</string>
+
+    <string name="chat_hint">Хабарлама жазыңыз…</string>
+    <string name="send">Жіберу</string>
+
+    <string name="reminder_input_hint">Мысалы: ертең сағат 9-да пәтерақыны төлеуді еске сал</string>
+    <string name="reminder_add">Құру</string>
+    <string name="reminders_empty">Әзірге еске салғыштар жоқ</string>
+
+    <string name="doc_take_photo">Суретке түсіру</string>
+    <string name="doc_pick">Галереядан таңдау</string>
+    <string name="doc_analyzing">Құжатты талдап жатырмын…</string>
+    <string name="doc_type">Құжат түрі</string>
+    <string name="doc_summary">Мәні</string>
+    <string name="doc_deadline">Мерзімі</string>
+    <string name="doc_amount">Сомасы</string>
+    <string name="doc_actions">Не істеу керек</string>
+    <string name="doc_warnings">Неге назар аудару керек</string>
+
+    <string name="letter_kind_hint">Түрі: шағым, өтініш, талап…</string>
+    <string name="letter_details_hint">Жағдайды өз сөзіңізбен сипаттаңыз</string>
+    <string name="letter_generate">Жасау</string>
+    <string name="letter_copy">Көшіру</string>
+    <string name="letter_share">Бөлісу</string>
+
+    <string name="settings_language">Тіл</string>
+    <string name="settings_lang_ru">Русский</string>
+    <string name="settings_lang_kk">Қазақша</string>
+    <string name="settings_premium">Досым Premium</string>
+    <string name="settings_wakeword">«Сәлем, Досым» дауыстық шақыруы</string>
+    <string name="settings_google">Google-ды қосу (Күнтізбе, Gmail)</string>
+
+    <string name="premium_title">Досым Premium</string>
+    <string name="premium_subtitle">Күн сайын көбірек мүмкіндік</string>
+    <string name="premium_cta">Premium рәсімдеу</string>
+    <string name="premium_feature_unlimited">Шексіз еске салғыштар мен чат</string>
+    <string name="premium_feature_scans">Көбірек құжат талдау</string>
+    <string name="premium_feature_letters">Көбірек ресми хат</string>
+    <string name="premium_feature_gmail">Gmail қорытындысы мен жауап жобалары</string>
+    <string name="premium_feature_wakeword">«Сәлем, Досым» дауыстық шақыруы</string>
+    <string name="premium_feature_pro">Күрделі тапсырмаларға ақылды модель</string>
+    <string name="premium_active">Premium белсенді ✨</string>
+    <string name="premium_restore">Сатып алуды қалпына келтіру</string>
+    <string name="premium_unavailable">Дүкен қолжетімсіз. Кейінірек көріңіз.</string>
+
+    <string name="mic">Дауыспен енгізу</string>
+    <string name="wake_notification_title">Досым тыңдап тұр</string>
+    <string name="wake_notification_text">Бастау үшін «Досым» деп айтыңыз</string>
+
+    <string name="error_network">Бірдеңе дұрыс болмады. Қайталап көріңіз.</string>
+    <string name="error_no_server">Досыммен байланыс жоқ. Интернетті тексеріңіз.</string>
+    <string name="error_quota">Күндік лимит бітті. Premium-ға өтіңіз.</string>
+    <string name="error_auth">Қатынау қатесі. Қолданбаны жаңартыңыз.</string>
+    <string name="error_server">Досым уақытша қолжетімсіз. Кейінірек көріңіз.</string>
+    <string name="retry">Қайталау</string>
+    <string name="loading">Жүктелуде…</string>
+    <string name="chat_empty_title">Кез келген нәрсені сұраңыз</string>
+    <string name="chat_empty_sub">Досым құжат, хат және істермен көмектеседі</string>
+    <string name="perm_notifications_needed">Хабарламаларға рұқсат беріңіз — әйтпесе Досым еске сала алмайды.</string>
+    <string name="perm_exact_alarm_needed">Дәл оятқышқа рұқсат беріңіз — әйтпесе еске салу кешігуі мүмкін.</string>
+    <string name="perm_allow">Рұқсат беру</string>
+    <string name="agent_reminder_set">Еске салғыш құрылды: %1$s</string>
+    <string name="home_upcoming">Жақындағы</string>
+    <string name="home_upcoming_empty">Әзірге бос. Досымға не еске салу керегін айтыңыз.</string>
+    <string name="home_ask">Досымнан сұрау</string>
+    <string name="back">Артқа</string>
+    <string name="onb_skip">Өткізу</string>
+    <string name="onb_next">Әрі қарай</string>
+    <string name="onb_start">Тегін бастау</string>
+    <string name="onb_1_title">Бәрін есте сақтаудың қажеті жоқ</string>
+    <string name="onb_1_body">Жай сөзбен айтыңыз — Досым істейді. Түймесіз, мәзірсіз, баптаусыз.</string>
+    <string name="onb_2_title">Бірде-бір төлем өтіп кетпейді</string>
+    <string name="onb_2_body">«Ертең сағат 9-да пәтерақыны төлеуді еске сал» — болды. Досым ешқашан ұмытпайды.</string>
+    <string name="onb_3_title">Түсініксіз құжат қалмайды</string>
+    <string name="onb_3_body">Шот, келісімшарт, айыппұл, анықтама — суретке түсіріңіз. Досым адамша түсіндіреді: сома, мерзім, не істеу керек.</string>
+    <string name="onb_4_title">Ресми хат — 10 секундта</string>
+    <string name="onb_4_body">Шағым, өтініш, талап — заңгерсіз және қобалжусыз.</string>
+    <string name="settings_theme">Тақырып</string>
+    <string name="theme_light">Ашық</string>
+    <string name="theme_dark">Күңгірт</string>
+    <string name="theme_system">Жүйе бойынша</string>
+    <string name="doc_title">Файлдар</string>
+    <string name="doc_pitch">Кез келген құжат — қарапайым тілмен. Сома, мерзім, не істеу керек.</string>
+    <string name="doc_share_hint">Кез келген қолданбадан файлмен бөлісіңіз — «Досым» таңдаңыз</string>
+    <string name="doc_examples">Не жіберуге болады</string>
+    <string name="doc_ex_1">Коммуналдық шот немесе айыппұл</string>
+    <string name="doc_ex_2">Оқығың келмейтін келісімшарт</string>
+    <string name="doc_ex_3">Мемлекеттік органнан келген анықтама</string>
+    <string name="wake_needs_model">Офлайн сөйлеу моделі қажет (%1$d МБ). Бір рет жүктеледі.</string>
+    <string name="wake_ready_hint">«Сәлем, Досым» деп айтыңыз — қолданба жабық болса да микрофон ашылады.</string>
+    <string name="wake_download">Модельді жүктеу (%1$d МБ)</string>
+    <string name="wake_downloading">Жүктелуде… %1$d%%</string>
+    <string name="wake_download_failed">Жүктеу сәтсіз. Интернетті тексеріп, қайталаңыз.</string>
+    <string name="wake_heard_title">Досым сізді естіді</string>
+    <string name="wake_heard_text">Айту үшін басыңыз</string>
+    <string name="wake_needs_overlay">Досым естиді, бірақ өзі ашыла алмайды. Басқа қолданбалардың үстінен көрсетуге рұқсат беріңіз.</string>
+    <string name="wake_grant_overlay">Ашылуға рұқсат беру</string>
+    <string name="wake_needs_notifications">Хабарламаларға рұқсат беріңіз — әйтпесе Досым сізді шақыра алмайды.</string>
+</resources>

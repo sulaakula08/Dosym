@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DEBUG ONLY. Android blocks plain HTTP since API 28, which stops a debug build
+  from reaching a dev backend over the local network.
+
+  The release build never sees this file and keeps the default "HTTPS required"
+  policy, so this cannot weaken a shipped app.
+
+  Note there is no wildcard for private ranges: to reach a backend on your own
+  machine over Wi-Fi, add its LAN IP below. Prefer an https tunnel or a deployed
+  backend, which needs no exception at all.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- The emulator's alias for the host machine. -->
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <domain includeSubdomains="false">localhost</domain>
+        <!-- Add your dev machine's LAN IP here, e.g.:
+        <domain includeSubdomains="false">192.168.1.42</domain>
+        -->
+    </domain-config>
+</network-security-config>
