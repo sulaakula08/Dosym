@@ -129,23 +129,6 @@ fun DosymBlock(
 }
 
 @Composable
-fun BlockIcon(icon: ImageVector, tint: Color? = null) {
-    Box(
-        Modifier
-            .size(30.dp)
-            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(7.dp)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            icon,
-            contentDescription = null,
-            tint = tint ?: MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(16.dp),
-        )
-    }
-}
-
-@Composable
 fun BlockList(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(1.dp)) {
         content()

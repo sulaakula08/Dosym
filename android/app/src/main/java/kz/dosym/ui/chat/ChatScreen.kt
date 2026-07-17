@@ -43,7 +43,8 @@ import kz.dosym.R
 import kz.dosym.data.remote.ChatMessage
 import kz.dosym.ui.components.EmptyState
 import kz.dosym.ui.components.ErrorBanner
-import kz.dosym.ui.components.ScreenHeader
+import kz.dosym.ui.components.ScreenScaffold
+import kz.dosym.ui.theme.Space
 import kz.dosym.ui.dosymViewModel
 import kz.dosym.ui.friendlyError
 import kz.dosym.voice.rememberSpeechLauncher
@@ -64,9 +65,8 @@ fun ChatScreen() {
         if (state.messages.isNotEmpty()) listState.animateScrollToItem(state.messages.size - 1)
     }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
-        ScreenHeader(stringResource(R.string.nav_chat))
-
+    ScreenScaffold(title = stringResource(R.string.nav_chat)) {
+      Column(Modifier.fillMaxSize().padding(horizontal = Space.gutter)) {
         if (state.messages.isEmpty() && !state.loading) {
             EmptyState(
                 icon = Icons.AutoMirrored.Filled.Chat,
@@ -131,12 +131,26 @@ fun ChatScreen() {
             )
             Spacer(Modifier.padding(4.dp))
             IconButton(onClick = startVoice) {
-                Icon(Icons.Filled.Mic, stringResource(R.string.mic), tint = MaterialTheme.colorScheme.primary)
+                Icon(
+                    Icons.Filled.Mic,
+                    stringResource(R.string.mic),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
-            IconButton(onClick = { vm.send(input); input = "" }) {
-                Icon(Icons.AutoMirrored.Filled.Send, stringResource(R.string.send), tint = MaterialTheme.colorScheme.primary)
+            IconButton(onClick = { vm.send(input); input = "" }, enabled = input.isNotBlank()) {
+                Icon(
+                    Icons.AutoMirrored.Filled.Send,
+                    stringResource(R.string.send),
+                    // Only tints blue once there is something to send.
+                    tint = if (input.isNotBlank()) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                )
             }
         }
+      }
     }
 }
 

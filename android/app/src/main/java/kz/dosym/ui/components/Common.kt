@@ -25,22 +25,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kz.dosym.R
 
-/** Screen title. Every screen gets one so content never starts flush against the status bar. */
-@Composable
-fun ScreenHeader(title: String, subtitle: String? = null, modifier: Modifier = Modifier) {
-    Column(modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp)) {
-        Text(title, style = MaterialTheme.typography.headlineMedium)
-        if (subtitle != null) {
-            Spacer(Modifier.height(4.dp))
-            Text(
-                subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-}
-
 /**
  * Inline error. Deliberately a contained banner rather than raw red text — the
  * message must already be human-readable (see ui/ErrorMessages.kt).

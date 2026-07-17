@@ -1,6 +1,11 @@
 package kz.dosym.ui
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -151,7 +156,17 @@ fun DosymNavHost(
     startDestination: String,
     modifier: Modifier = Modifier,
 ) {
-    NavHost(navController, startDestination = startDestination, modifier = modifier) {
+    NavHost(
+        navController,
+        startDestination = startDestination,
+        modifier = modifier,
+        // Pushed screens slide in from the edge; tab switches cross-fade. The
+        // default hard cut made every navigation feel like a page reload.
+        enterTransition = { slideInHorizontally(tween(260)) { it / 6 } + fadeIn(tween(200)) },
+        exitTransition = { fadeOut(tween(140)) },
+        popEnterTransition = { fadeIn(tween(200)) },
+        popExitTransition = { slideOutHorizontally(tween(220)) { it / 6 } + fadeOut(tween(160)) },
+    ) {
         composable(Routes.ONBOARDING) {
             kz.dosym.ui.onboarding.OnboardingScreen(
                 onDone = {
@@ -165,8 +180,8 @@ fun DosymNavHost(
         composable(Routes.CHAT) { ChatScreen() }
         composable(Routes.REMINDERS) { RemindersScreen(navController) }
         composable(Routes.DOCUMENTS) { DocumentScreen() }
-        composable(Routes.LETTERS) { LettersScreen() }
+        composable(Routes.LETTERS) { LettersScreen(navController) }
         composable(Routes.SETTINGS) { SettingsScreen(navController) }
-        composable(Routes.PAYWALL) { PaywallScreen() }
+        composable(Routes.PAYWALL) { PaywallScreen(navController) }
     }
 }

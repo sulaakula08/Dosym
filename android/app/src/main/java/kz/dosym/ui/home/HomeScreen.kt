@@ -45,6 +45,7 @@ import androidx.navigation.NavHostController
 import kz.dosym.R
 import kz.dosym.ui.Routes
 import kz.dosym.ui.components.BlockList
+import kz.dosym.ui.components.DosymMark
 import kz.dosym.ui.components.FlatRow
 import kz.dosym.ui.components.SectionHeader
 import kz.dosym.ui.dosymViewModel
@@ -76,16 +77,20 @@ fun HomeScreen(navController: NavHostController) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column {
-                    Text(
-                        stringResource(R.string.app_name),
-                        style = MaterialTheme.typography.headlineMedium,
-                    )
-                    Text(
-                        stringResource(R.string.tagline),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    DosymMark(size = 36.dp)
+                    Spacer(Modifier.size(12.dp))
+                    Column {
+                        Text(
+                            stringResource(R.string.app_name),
+                            style = MaterialTheme.typography.headlineMedium,
+                        )
+                        Text(
+                            stringResource(R.string.tagline),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
                 Icon(
                     Icons.Filled.Settings,
@@ -206,16 +211,7 @@ private fun AskDosymBar(onClick: () -> Unit) {
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(
-                Modifier.size(22.dp).clip(RoundedCornerShape(50)).background(DosymBlue),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    "Д",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = androidx.compose.ui.graphics.Color.White,
-                )
-            }
+            DosymMark(size = 24.dp)
             Spacer(Modifier.size(10.dp))
             Text(
                 stringResource(R.string.home_ask),

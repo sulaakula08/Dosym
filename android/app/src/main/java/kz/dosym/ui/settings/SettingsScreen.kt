@@ -44,7 +44,13 @@ import androidx.navigation.NavHostController
 import kotlinx.coroutines.launch
 import kz.dosym.R
 import kz.dosym.ui.Routes
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import kz.dosym.ui.components.DosymBlock
+import kz.dosym.ui.components.ScreenBody
+import kz.dosym.ui.components.ScreenScaffold
+import kz.dosym.ui.theme.Radius
+import kz.dosym.ui.theme.Space
 import kz.dosym.ui.dosymViewModel
 import kz.dosym.voice.WakeWordService
 
@@ -58,25 +64,12 @@ fun SettingsScreen(navController: NavHostController) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    Column(
-        Modifier.fillMaxSize().padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ScreenScaffold(
+        title = stringResource(R.string.nav_settings),
+        onBack = { navController.popBackStack() },
     ) {
-        // Settings sits outside the tab bar, so without this there was no way back.
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { navController.popBackStack() }) {
-                Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.back),
-                )
-            }
-            Spacer(Modifier.size(4.dp))
-            Text(
-                stringResource(R.string.nav_settings),
-                style = MaterialTheme.typography.headlineMedium,
-            )
-        }
-
+      Column(Modifier.verticalScroll(rememberScrollState())) {
+        ScreenBody(spacing = Space.md) {
         SettingCard(stringResource(R.string.settings_language)) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 FilterChip(
@@ -127,13 +120,26 @@ fun SettingsScreen(navController: NavHostController) {
 
         SettingCard(stringResource(R.string.settings_premium)) {
             Text(
-                if (plan == "premium") "Premium ✨" else stringResource(R.string.premium_subtitle),
+                if (plan == "premium") {
+                    stringResource(R.string.premium_active)
+                } else {
+                    stringResource(R.string.premium_subtitle)
+                },
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Button(onClick = { navController.navigate(Routes.PAYWALL) }, modifier = Modifier.fillMaxWidth()) {
+            Button(
+                onClick = { navController.navigate(Routes.PAYWALL) },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(Radius.control),
+            ) {
                 Text(stringResource(if (plan == "premium") R.string.settings_premium else R.string.premium_cta))
             }
         }
+
+        Spacer(Modifier.size(Space.xl))
+        }
+      }
     }
 }
 

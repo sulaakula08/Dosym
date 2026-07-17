@@ -52,7 +52,9 @@ import kz.dosym.data.remote.DocumentResponse
 import kz.dosym.share.ShareInbox
 import kz.dosym.share.SharedContent
 import kz.dosym.ui.components.ErrorBanner
+import kz.dosym.ui.components.ScreenScaffold
 import kz.dosym.ui.components.SectionHeader
+import kz.dosym.ui.theme.Space
 import kz.dosym.ui.dosymViewModel
 import kz.dosym.ui.friendlyError
 import kz.dosym.ui.theme.DosymBlue
@@ -96,18 +98,11 @@ fun DocumentScreen() {
         vm.analyze(Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP), "image/jpeg")
     }
 
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp),
+    ScreenScaffold(
+        title = stringResource(R.string.doc_title),
+        subtitle = stringResource(R.string.doc_pitch),
     ) {
-        Column(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 16.dp)) {
-            Text(stringResource(R.string.doc_title), style = MaterialTheme.typography.headlineMedium)
-            Text(
-                stringResource(R.string.doc_pitch),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-
+      Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = Space.gutter)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             SourceTile(
                 icon = Icons.Filled.PhotoCamera,
@@ -163,6 +158,7 @@ fun DocumentScreen() {
         }
 
         Spacer(Modifier.height(24.dp))
+      }
     }
 }
 

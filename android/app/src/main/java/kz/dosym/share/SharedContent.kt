@@ -2,6 +2,7 @@ package kz.dosym.share
 
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
@@ -36,7 +37,7 @@ object ShareInbox {
 
         return when (intent.action) {
             Intent.ACTION_SEND -> {
-                val uri = intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
+                val uri = intent.streamUri()
                 when {
                     uri != null && mime.startsWith("image/") -> SharedContent.Image(uri)
                     uri != null -> SharedContent.Document(uri, mime.ifEmpty { "application/pdf" })
@@ -48,9 +49,7 @@ object ShareInbox {
 
             Intent.ACTION_SEND_MULTIPLE -> {
                 // Take the first image: the document flow analyses one at a time.
-                intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)
-                    ?.firstOrNull()
-                    ?.let { SharedContent.Image(it) }
+                intent.streamUris().firstOrNull()?.let { SharedContent.Image(it) }
             }
 
             Intent.ACTION_VIEW -> {
@@ -65,4 +64,27 @@ object ShareInbox {
             else -> null
         }
     }
+
+    /*
+     * The untyped getParcelableExtra overloads were deprecated in API 33 because
+     * they infer the class from the call site and can hand back the wrong type
+     * from a malicious or malformed extra. These wrappers use the checked API
+     * where it exists.
+     */
+
+    @Suppress("DEPRECATION")
+    private fun Intent.streamUri(): Uri? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+        } else {
+            getParcelableExtra(Intent.EXTRA_STREAM)
+        }
+
+    @Suppress("DEPRECATION")
+    private fun Intent.streamUris(): List<Uri> =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java).orEmpty()
+        } else {
+            getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM).orEmpty()
+        }
 }

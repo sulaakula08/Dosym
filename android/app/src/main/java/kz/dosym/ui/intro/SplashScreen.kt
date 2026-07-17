@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,15 +18,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kz.dosym.R
-import kz.dosym.ui.theme.DosymBlue
-import kz.dosym.ui.theme.DosymBlueDark
+import kz.dosym.ui.components.DosymMark
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.layout.Spacer
 
@@ -59,24 +54,12 @@ fun SplashScreen(onDone: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(
-                Modifier
-                    .size(84.dp)
+            DosymMark(
+                size = 84.dp,
+                modifier = Modifier
                     .alpha(markAlpha.value)
-                    .scale(markScale.value)
-                    .background(
-                        Brush.linearGradient(listOf(DosymBlue, DosymBlueDark)),
-                        RoundedCornerShape(24.dp),
-                    ),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    "Д",
-                    color = androidx.compose.ui.graphics.Color.White,
-                    fontSize = 44.sp,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
+                    .scale(markScale.value),
+            )
 
             Spacer(Modifier.height(20.dp))
 

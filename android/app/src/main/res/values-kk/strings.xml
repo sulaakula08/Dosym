@@ -119,4 +119,12 @@
     <string name="wake_needs_overlay">Досым естиді, бірақ өзі ашыла алмайды. Басқа қолданбалардың үстінен көрсетуге рұқсат беріңіз.</string>
     <string name="wake_grant_overlay">Ашылуға рұқсат беру</string>
     <string name="wake_needs_notifications">Хабарламаларға рұқсат беріңіз — әйтпесе Досым сізді шақыра алмайды.</string>
+    <string name="letter_pitch">Заңгерсіз және қобалжусыз</string>
+    <string name="letter_kind">Хат түрі</string>
+    <string name="letter_kind_complaint">Шағым</string>
+    <string name="letter_kind_application">Өтініш</string>
+    <string name="letter_kind_claim">Талап</string>
+    <string name="letter_kind_request">Сұрау</string>
+    <string name="letter_writing">Жазып жатырмын…</string>
+    <string name="premium_headline">Досым шексіз</string>
 </resources>

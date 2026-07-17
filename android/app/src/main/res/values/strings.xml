@@ -129,4 +129,12 @@
     <string name="wake_needs_overlay">Досым слышит вас, но не может открыться сам. Разрешите показ поверх других приложений.</string>
     <string name="wake_grant_overlay">Разрешить открываться</string>
     <string name="wake_needs_notifications">Разрешите уведомления — иначе Досым не сможет вас позвать.</string>
+    <string name="letter_pitch">Без юриста и без «как это правильно пишется»</string>
+    <string name="letter_kind">Вид письма</string>
+    <string name="letter_kind_complaint">Жалоба</string>
+    <string name="letter_kind_application">Заявление</string>
+    <string name="letter_kind_claim">Претензия</string>
+    <string name="letter_kind_request">Запрос</string>
+    <string name="letter_writing">Пишу…</string>
+    <string name="premium_headline">Досым без ограничений</string>
 </resources>

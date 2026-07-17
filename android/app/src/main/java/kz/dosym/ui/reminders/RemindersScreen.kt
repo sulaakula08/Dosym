@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -53,7 +54,10 @@ import kz.dosym.notifications.ReminderScheduler
 import kz.dosym.ui.components.DosymBlock
 import kz.dosym.ui.components.EmptyState
 import kz.dosym.ui.components.ErrorBanner
-import kz.dosym.ui.components.ScreenHeader
+import kz.dosym.ui.components.ScreenBody
+import kz.dosym.ui.components.ScreenScaffold
+import kz.dosym.ui.theme.Radius
+import kz.dosym.ui.theme.Space
 import kz.dosym.ui.dosymViewModel
 import kz.dosym.ui.friendlyError
 import kz.dosym.voice.VoiceTrigger
@@ -111,39 +115,32 @@ fun RemindersScreen(navController: NavHostController) {
         VoiceTrigger.events.collect { startVoice() }
     }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
-        // Reachable from Home now that it has no tab, so it needs its own way back.
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { navController.popBackStack() }) {
-                Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.back),
-                )
-            }
-            Text(
-                stringResource(R.string.nav_reminders),
-                style = MaterialTheme.typography.headlineMedium,
-            )
-        }
-        Spacer(Modifier.padding(4.dp))
-
+    ScreenScaffold(
+        title = stringResource(R.string.nav_reminders),
+        onBack = { navController.popBackStack() },
+    ) {
+      ScreenBody(spacing = Space.sm) {
         OutlinedTextField(
             value = input,
             onValueChange = { input = it },
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text(stringResource(R.string.reminder_input_hint)) },
-            shape = RoundedCornerShape(8.dp),
+            shape = RoundedCornerShape(Radius.control),
             minLines = 2,
         )
-        Spacer(Modifier.padding(6.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Button(
                 onClick = { vm.addReminder(input); input = "" },
-                enabled = !state.loading,
+                enabled = !state.loading && input.isNotBlank(),
                 modifier = Modifier.weight(1f),
+                shape = RoundedCornerShape(Radius.control),
             ) { Text(stringResource(if (state.loading) R.string.loading else R.string.reminder_add)) }
-            Spacer(Modifier.padding(4.dp))
-            FilledIconButton(onClick = startVoice, enabled = !state.loading) {
+            Spacer(Modifier.size(Space.sm))
+            FilledIconButton(
+                onClick = startVoice,
+                enabled = !state.loading,
+                shape = RoundedCornerShape(Radius.control),
+            ) {
                 Icon(Icons.Filled.Mic, contentDescription = stringResource(R.string.mic))
             }
         }
@@ -151,13 +148,11 @@ fun RemindersScreen(navController: NavHostController) {
         // Surface a silently-broken reminder pipeline instead of letting the user
         // discover it by never being reminded.
         if (needsNotif) {
-            Spacer(Modifier.padding(6.dp))
             ErrorBanner(
                 stringResource(R.string.perm_notifications_needed),
                 onRetry = { notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS) },
             )
         } else if (!canExact) {
-            Spacer(Modifier.padding(6.dp))
             ErrorBanner(
                 stringResource(R.string.perm_exact_alarm_needed),
                 onRetry = { ReminderPermissions.requestExactAlarmAccess(context) },
@@ -165,21 +160,19 @@ fun RemindersScreen(navController: NavHostController) {
         }
 
         friendlyError(state.error)?.let { msg ->
-            Spacer(Modifier.padding(6.dp))
             ErrorBanner(msg, onRetry = { vm.addReminder(input) })
         }
 
-        Spacer(Modifier.padding(8.dp))
+        Spacer(Modifier.size(Space.xs))
 
         if (reminders.isEmpty()) {
             EmptyState(
                 icon = Icons.Filled.Notifications,
                 title = stringResource(R.string.reminders_empty),
                 subtitle = stringResource(R.string.reminder_input_hint),
-                modifier = Modifier.weight(1f),
             )
         } else {
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
                 items(reminders, key = { it.id }) { r ->
                     ReminderRow(r, onToggle = { vm.toggleDone(r) }, onDelete = {
                         ReminderScheduler.cancel(context, r.id); vm.delete(r)
@@ -187,6 +180,7 @@ fun RemindersScreen(navController: NavHostController) {
                 }
             }
         }
+      }
     }
 }
 
